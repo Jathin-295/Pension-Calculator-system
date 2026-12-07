@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Pension Calculator</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #172b4d;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #153b67;
+}
+
+.logo span {
+    color: #20b8a6;
+}
+
+.navbar a {
+    text-decoration: none;
+    margin-left: 25px;
+    color: #52647e;
+    font-weight: 500;
+}
+
+/* HERO */
+.hero {
+    padding: 80px 8%;
+    background: linear-gradient(135deg, #102c50, #175c78);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #45ddc5;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #d0dfed;
+    line-height: 1.7;
+}
+
+.hero button {
+    margin-top: 25px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    background: #36cdb6;
+    color: #0b2944;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 25px;
+    width: 300px;
+}
+
+.hero-card h3 {
+    color: #46ddc5;
+    margin-bottom: 10px;
+}
+
+.hero-card h1 {
+    font-size: 32px;
+}
+
+/* MAIN */
+.container {
+    padding: 50px 8%;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #738198;
+    margin-bottom: 30px;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(20,50,90,0.06);
+}
+
+.card h3 {
+    margin-bottom: 20px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    color: #53657e;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dbe4ed;
+    border-radius: 9px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #25b8a6;
+}
+
+.calculate-btn {
+    width: 100%;
+    padding: 14px;
+    background: #153d66;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.calculate-btn:hover {
+    background: #20a994;
+}
+
+/* RESULT CARDS */
+.results {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.result-card {
+    padding: 22px;
+    border-radius: 14px;
+    background: #f1f7fb;
+}
+
+.result-card small {
+    color: #74849a;
+}
+
+.result-card h2 {
+    margin-top: 10px;
+    color: #173e66;
+}
+
+.result-card.green {
+    background: #e9faf5;
+}
+
+.result-card.green h2 {
+    color: #159779;
+}
+
+.result-card.blue {
+    background: #edf3ff;
+}
+
+.result-card.orange {
+    background: #fff5e8;
+}
+
+.chart-container {
+    margin-top: 30px;
+    height: 280px;
+}
+
+/* READINESS */
+.readiness {
+    margin-top: 25px;
+    padding: 25px;
+    background: #e9faf5;
+    border-radius: 14px;
+}
+
+.progress {
+    height: 12px;
+    background: #d3e8df;
+    border-radius: 20px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #20b89b;
+    border-radius: 20px;
+    transition: width 1s;
+}
+
+/* FOOTER */
+footer {
+    background: #102c50;
+    color: white;
+    padding: 35px 8%;
+    text-align: center;
+    margin-top: 50px;
+}
+
+footer p {
+    margin-top: 10px;
+    color: #b9c9db;
+}
+
+@media(max-width: 900px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-card {
+        width: 100%;
+    }
+}
+
+@media(max-width: 600px) {
+    .results {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar a {
+        margin: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Smart<span>Pension</span></div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <h1>Plan Your Future.<br><span>Retire with Confidence.</span></h1>
+
+        <p>
+            Take control of your financial future with our Smart Pension Calculator.
+            Estimate your retirement savings and build a better tomorrow.
+        </p>
+
+        <button onclick="scrollToCalculator()">Start Planning →</button>
+    </div>
+
+    <div class="hero-card">
+        <h3>Your Future Starts Today</h3>
+        <h1>Financial Freedom</h1>
+        <p>Start saving today for a comfortable tomorrow.</p>
+    </div>
+
+</section>
+
+<!-- CALCULATOR -->
+<section class="container" id="calculator">
+
+    <h2 class="section-title">Retirement Planning Dashboard</h2>
+
+    <p class="subtitle">
+        Enter your financial details to estimate your retirement benefits.
+    </p>
+
+    <div class="dashboard">
+
+        <!-- INPUT -->
+        <div class="card">
+
+            <h3>Your Financial Details</h3>
+
+            <div class="form-group">
+                <label>Current Age</label>
+                <input type="number" id="age" value="25">
+            </div>
+
+            <div class="form-group">
+                <label>Retirement Age</label>
+                <input type="number" id="retirementAge" value="60">
+            </div>
+
+            <div class="form-group">
+                <label>Monthly Salary (₹)</label>
+                <input type="number" id="salary" value="40000">
+            </div>
+
+            <div class="form-group">
+                <label>Annual Salary Growth (%)</label>
+                <input type="number" id="growth" value="5">
+            </div>
+
+            <div class="form-group">
+                <label>Monthly Contribution (%)</label>
+                <input type="number" id="contribution" value="12">
+            </div>
+
+            <div class="form-group">
+                <label>Expected Annual Return (%)</label>
+                <input type="number" id="returnRate" value="8">
+            </div>
+
+            <button class="calculate-btn" onclick="calculatePension()">
+                Calculate Pension
+            </button>
+
+        </div>
+
+        <!-- RESULTS -->
+        <div class="card">
+
+            <h3>Your Retirement Projection</h3>
+
+            <div class="results">
+
+                <div class="result-card green">
+                    <small>Projected Retirement Fund</small>
+                    <h2 id="fund">₹0</h2>
+                </div>
+
+                <div class="result-card blue">
+                    <small>Estimated Monthly Pension</small>
+                    <h2 id="monthlyPension">₹0</h2>
+                </div>
+
+                <div class="result-card orange">
+                    <small>Annual Pension</small>
+                    <h2 id="annualPension">₹0</h2>
+                </div>
+
+                <div class="result-card">
+                    <small>Years Until Retirement</small>
+                    <h2 id="years">0</h2>
+                </div>
+
+            </div>
+
+            <div class="chart-container">
+                <canvas id="growthChart"></canvas>
+            </div>
+
+            <div class="readiness">
+                <h3>Retirement Readiness</h3>
+                <h2 id="score">0%</h2>
+
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <p id="status" style="margin-top:10px;color:#52736a;">
+                    Enter your details to calculate readiness.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="container" id="about">
+
+    <h2 class="section-title">About Our Project</h2>
+
+    <p class="subtitle">
+        Smart Pension Calculator is a financial planning application that helps
+        individuals estimate retirement savings and pension income based on
+        salary, age, contributions, and expected investment growth.
+    </p>
+
+    <div class="card">
+        <h3>Technologies Used</h3>
+
+        <p>
+            HTML – Website Structure<br><br>
+            CSS – Styling and Layout<br><br>
+            JavaScript – Calculations and Functionality<br><br>
+            Chart.js – Data Visualization
+        </p>
+    </div>
+
+</section>
+
+<footer>
+    <h2>Smart Pension Calculator</h2>
+    <p>Plan Today. Secure Tomorrow.</p>
+    <p>Educational retirement planning demo</p>
+</footer>
+
+<script>
+
+let chart;
+
+function scrollToCalculator() {
+    document.getElementById("calculator").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function formatCurrency(value) {
+    return "₹" + Math.round(value).toLocaleString("en-IN");
+}
+
+function calculatePension() {
+
+    let age = Number(document.getElementById("age").value);
+    let retirementAge = Number(document.getElementById("retirementAge").value);
+    let salary = Number(document.getElementById("salary").value);
+    let growth = Number(document.getElementById("growth").value) / 100;
+    let contribution = Number(document.getElementById("contribution").value) / 100;
+    let returnRate = Number(document.getElementById("returnRate").value) / 100;
+
+    if (
+        age <= 0 ||
+        retirementAge <= age ||
+        salary <= 0 ||
+        growth < 0 ||
+        contribution <= 0 ||
+        contribution > 1 ||
+        returnRate < 0
+    ) {
+        alert("Please enter valid details. Retirement age must be greater than current age.");
+        return;
+    }
+
+    let years = retirementAge - age;
+    let monthlyRate = returnRate / 12;
+
+    let fund = 0;
+    let currentSalary = salary;
+    let chartLabels = [];
+    let chartData = [];
+
+    for (let year = 1; year <= years; year++) {
+
+        for (let month = 1; month <= 12; month++) {
+
+            let monthlyContribution = currentSalary * contribution;
+
+            fund = fund * (1 + monthlyRate) + monthlyContribution;
+        }
+
+        chartLabels.push("Age " + (age + year));
+        chartData.push(fund);
+
+        currentSalary *= (1 + growth);
+    }
+
+    let monthlyPension = fund * 0.04 / 12;
+    let annualPension = monthlyPension * 12;
+
+    document.getElementById("fund").innerText = formatCurrency(fund);
+    document.getElementById("monthlyPension").innerText = formatCurrency(monthlyPension);
+    document.getElementById("annualPension").innerText = formatCurrency(annualPension);
+    document.getElementById("years").innerText = years + " Years";
+
+    let score = Math.min(100, Math.round((fund / (salary * 12 * 20)) * 100));
+
+    document.getElementById("score").innerText = score + "%";
+    document.getElementById("progressBar").style.width = score + "%";
+
+    if (score >= 80) {
+        document.getElementById("status").innerText = "Excellent! Your retirement plan looks strong.";
+    }
+    else if (score >= 50) {
+        document.getElementById("status").innerText = "Good progress! Consider increasing your savings.";
+    }
+    else {
+        document.getElementById("status").innerText = "Start increasing your retirement savings.";
+    }
+
+    drawChart(chartLabels, chartData);
+
+}
+
+function drawChart(labels, data) {
+
+    if (chart) {
+        chart.destroy();
+    }
+
+    chart = new Chart(document.getElementById("growthChart"), {
+
+        type: "line",
+
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Retirement Fund",
+                data: data,
+                borderColor: "#20b89b",
+                backgroundColor: "rgba(32,184,155,0.15)",
+                fill: true,
+                tension: 0.4
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+
+            scales: {
+                y: {
+                    ticks: {
+                        callback: function(value) {
+                            return "₹" + value.toLocaleString("en-IN");
+                        }
+                    }
+                }
+            }
+        }
+
+    });
+
+}
+
+calculatePension();
+
+</script>
+
+</body>
+</html>
